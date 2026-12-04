@@ -4,8 +4,7 @@ export const profile = {
   name: 'Vignesh Prabhu',
   role: 'AI/ML Engineer',
   headline: 'Generative AI · Agentic AI · LLMs · RAG · Backend Engineering',
-  // Hero headline; `accent` is set in the display italic with a hand-drawn
-  // underline.
+  // Hero headline; `accent` is set in the display italic in gradient ink.
   hero: {
     lead: 'AI/ML Engineer building AI systems that ',
     accent: 'actually run in production',
@@ -228,4 +227,89 @@ export const beyond = [
     title: 'Exploring',
     text: "Explorer and adventure lover. New places, new people, new tech: I'm happiest when something is new.",
   },
+]
+
+// --- Hero desk ------------------------------------------------------------
+// Everything on the hero cards comes from facts elsewhere on this page.
+
+// Hovering (or tapping) a role lights up the matching card on the desk.
+export const roles = [
+  { id: 'engineer', label: 'AI/ML engineer', target: 'terminal' },
+  { id: 'trader', label: 'Algo trader', target: 'ticker' },
+  { id: 'builder', label: 'Builder', target: 'proof' },
+  { id: 'roots', label: 'From Udupi', target: 'place' },
+]
+
+// The terminal card types these out one after another.
+export const terminal = [
+  {
+    command: 'serve cure-med-14b --gguf --gpu L4',
+    output: 'live on llama.cpp, NVIDIA L4',
+  },
+  {
+    command: 'route --primary self-hosted --fallback bedrock',
+    output: 'comparable inference cost down ~90%',
+  },
+  {
+    command: 'record nse --depth L2 --instruments 33',
+    output: '~37,000 snapshots/sec, crash-safe Parquet',
+  },
+  {
+    command: 'videodown https://x.com/...',
+    output: 'MP4 ready, lookup 0.5 s (was 1.7 s)',
+  },
+]
+
+export const place = {
+  city: 'Udupi',
+  region: 'Karnataka, India',
+  coords: '13.34° N, 74.74° E',
+  note: 'coast, code & candlesticks',
+}
+
+// Proof strip under the hero: things built, with numbers from the projects.
+export const proof = [
+  { value: 90, prefix: '~', suffix: '%', label: 'cheaper LLM inference after moving off per-token APIs' },
+  { value: 37000, prefix: '~', suffix: '', label: 'market-depth snapshots a second in AstraTrade AI' },
+  { value: 1000, prefix: '', suffix: '+', label: 'sites Video Down saves from, as MP4 or MP3' },
+  { value: 2024, prefix: '', suffix: '', label: 'HackWave winner; runner-up at EG AI Hackathon', plain: true },
+]
+
+// --- About board -----------------------------------------------------------
+
+export const builds = [
+  { icon: 'spark', label: 'Fine-tuned LLMs' },
+  { icon: 'nodes', label: 'Agentic workflows' },
+  { icon: 'stack', label: 'RAG pipelines' },
+  { icon: 'chip', label: 'Self-hosted GPU inference' },
+]
+
+export const openTo = ['Bengaluru', 'Mangaluru', 'Remote, across India']
+
+// --- Experience timeline ----------------------------------------------------
+// Oldest first, ending at "now". `current` marks the expanded role card.
+
+export const timeline = [
+  {
+    when: '2021',
+    title: 'Started B.E. in Computer Science',
+    place: education.school,
+  },
+  {
+    when: '2024',
+    title: 'Won HackWave 2024',
+    place: 'Hackathon',
+  },
+  {
+    when: 'Feb – May 2025',
+    title: earlier.role,
+    place: earlier.company,
+    note: earlier.note,
+  },
+  {
+    when: '2025',
+    title: `Graduated, ${education.detail}`,
+    place: education.degree,
+  },
+  { when: 'Nov 2025', current: true },
 ]

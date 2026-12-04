@@ -5,7 +5,6 @@ export default function Project() {
   return (
     <Section
       id="projects"
-      index="03"
       label="Projects"
       note="built after hours"
       sheet={false}

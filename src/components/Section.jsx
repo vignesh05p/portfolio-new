@@ -1,10 +1,9 @@
 // A section is a page of the scratch pad: a label (with a handwritten aside)
 // in the left rail, and the content pinned to a paper sheet on the right.
 // `tape` picks the colour of the tape strip holding the sheet down. Pass
-// `sheet={false}` when the children bring their own sheets (projects).
+// `sheet={false}` when the children bring their own sheets or tiles.
 export default function Section({
   id,
-  index,
   label,
   note,
   tape = 'lilac',
@@ -17,9 +16,6 @@ export default function Section({
         <div className="grid">
           <div className="rail">
             <h2 className="label" id={`${id}-label`}>
-              <span className="label__index" aria-hidden="true">
-                {index}
-              </span>
               {label}
             </h2>
             {note && (

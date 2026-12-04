@@ -5,10 +5,9 @@ export default function Stack() {
   return (
     <Section
       id="stack"
-      index="04"
       label="Technical Skills"
       note="daily drivers"
-      tape="mint"
+      tape="peri"
     >
       <div className="cards">
         {stack.map((row) => (
