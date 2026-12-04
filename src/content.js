@@ -4,12 +4,19 @@ export const profile = {
   name: 'Vignesh Prabhu',
   role: 'AI/ML Engineer',
   headline: 'Generative AI · Agentic AI · LLMs · RAG · Backend Engineering',
-  hero: 'AI/ML Engineer building AI systems that actually run in production.',
+  // Hero headline; `accent` is set in the display italic with a hand-drawn
+  // underline.
+  hero: {
+    lead: 'AI/ML Engineer building AI systems that ',
+    accent: 'actually run in production',
+    end: '.',
+  },
   intro:
     "I'm Vignesh Prabhu, an AI/ML engineer based in Udupi, Karnataka. I work across LLMs, agentic workflows, RAG, model evaluation, self-hosted inference, Python/FastAPI, AWS, and production AI infrastructure.",
   location: 'Udupi, Karnataka, India',
   portraitAlt:
     'Vignesh Prabhu, AI/ML engineer based in Udupi, Karnataka',
+  portraitNote: 'me, in nine moods',
 }
 
 // Prose for the About section. Every geographic and factual claim here is

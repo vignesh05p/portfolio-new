@@ -4,7 +4,7 @@ import Section from './Section.jsx'
 
 export default function About() {
   return (
-    <Section id="about" index="01" label="About">
+    <Section id="about" index="01" label="About" note="hello there" tape="lilac">
       <div className="about">
         <p className="about__lead">{about.lead}</p>
         <p>

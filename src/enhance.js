@@ -6,6 +6,40 @@ export function enhance() {
   markActiveSection()
   deterCasualCopying()
   clickToPlayVideos()
+  revealOnScroll()
+}
+
+/**
+ * Sheets and notes ease up into place as they scroll in. Only elements that
+ * start below the fold are hidden, and only once script is running, so the
+ * prerendered page is complete without it and nothing on screen blinks out.
+ * Skipped entirely for visitors who prefer reduced motion.
+ */
+function revealOnScroll() {
+  if (typeof IntersectionObserver === 'undefined') return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const fold = window.innerHeight
+  const pending = Array.from(document.querySelectorAll('[data-reveal]')).filter(
+    (el) => el.getBoundingClientRect().top > fold * 0.92
+  )
+  if (!pending.length) return
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.remove('is-pending')
+        observer.unobserve(entry.target)
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+  )
+
+  for (const el of pending) {
+    el.classList.add('is-pending')
+    observer.observe(el)
+  }
 }
 
 /**
@@ -34,35 +68,56 @@ function clickToPlayVideos() {
   }
 }
 
-/** Marks the nav link for whichever section is in the reading band. */
+/**
+ * Marks the nav link for the section being read: the last section whose top
+ * has passed a line 35% down the viewport. Sections without a nav link (and
+ * the hero) clear the mark, and the bottom of the page always means the last
+ * section, which may be too short to reach the line.
+ */
 function markActiveSection() {
   const links = Array.from(document.querySelectorAll('.nav__link'))
-  if (!links.length || typeof IntersectionObserver === 'undefined') return
+  if (!links.length) return
 
   const linkFor = new Map()
   for (const link of links) {
     const id = (link.getAttribute('href') || '').slice(1)
-    const section = id && document.getElementById(id)
-    if (section) linkFor.set(section, link)
+    if (id) linkFor.set(id, link)
+  }
+  const sections = Array.from(document.querySelectorAll('main > section[id]'))
+
+  let queued = false
+  const update = () => {
+    queued = false
+    const line = window.innerHeight * 0.35
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4
+
+    let current = null
+    if (atBottom) current = sections[sections.length - 1]
+    else {
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) current = section
+        else break
+      }
+    }
+
+    const active = current && linkFor.get(current.id)
+    for (const link of links) {
+      if (link === active) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    }
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-      if (!visible.length) return
+  const schedule = () => {
+    if (queued) return
+    queued = true
+    requestAnimationFrame(update)
+  }
 
-      const current = linkFor.get(visible[0].target)
-      for (const link of linkFor.values()) {
-        if (link === current) link.setAttribute('aria-current', 'true')
-        else link.removeAttribute('aria-current')
-      }
-    },
-    { rootMargin: '-30% 0px -55% 0px' }
-  )
-
-  for (const section of linkFor.keys()) observer.observe(section)
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule)
+  update()
 }
 
 /**

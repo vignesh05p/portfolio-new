@@ -3,12 +3,19 @@ import Section from './Section.jsx'
 
 export default function Project() {
   return (
-    <Section id="projects" index="03" label="Projects" tint>
+    <Section
+      id="projects"
+      index="03"
+      label="Projects"
+      note="built after hours"
+      sheet={false}
+    >
       {projects.map((project) => (
         <article
           key={project.id}
           id={project.id}
-          className="project"
+          className="sheet project"
+          data-reveal
           aria-labelledby={`${project.id}-title`}
         >
           <h3 className="project__title" id={`${project.id}-title`}>
@@ -19,7 +26,7 @@ export default function Project() {
 
           <ul className="stats">
             {project.stats.map((stat) => (
-              <li key={stat.label}>
+              <li className="stats__note" key={stat.label} data-reveal>
                 <p className="stats__value">
                   {stat.value}{' '}
                   <span className="stats__unit">{stat.unit}</span>

@@ -6,7 +6,7 @@ export default function Work() {
   const highlightCount = currentRole.highlights.length
 
   return (
-    <Section id="work" index="02" label="Experience">
+    <Section id="work" index="02" label="Experience" note="the day job" tape="peach">
       <article className="entry">
         <div className="entry__head">
           <h3 className="entry__role">
@@ -59,7 +59,7 @@ export default function Work() {
           ))}
         </ul>
 
-        <div className="lessons">
+        <div className="lessons" data-reveal>
           <h4 className="lessons__title">
             What MDN taught me <span>(the fun part)</span>
           </h4>

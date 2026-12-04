@@ -14,11 +14,18 @@ html = html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
 // inside the stylesheet, so without this the browser only discovers it after
 // CSS parsing — which is what causes the visible font swap.
 const assets = await readdir('dist/assets')
-const latin = assets.find((f) => /^inter-latin-wght-normal-.*\.woff2$/.test(f))
-if (latin) {
+// Inter for body text, Fraunces for the headline.
+const preloads = [
+  /^inter-latin-wght-normal-.*\.woff2$/,
+  /^fraunces-latin-opsz-normal-.*\.woff2$/,
+]
+  .map((re) => assets.find((f) => re.test(f)))
+  .filter(Boolean)
+const latin = preloads.join(', ')
+for (const file of preloads) {
   html = html.replace(
     '</head>',
-    `  <link rel="preload" href="/assets/${latin}" as="font" type="font/woff2" crossorigin />\n  </head>`
+    `  <link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />\n  </head>`
   )
 }
 

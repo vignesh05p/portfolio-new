@@ -1,5 +1,9 @@
 import './styles.css'
 import '@fontsource-variable/inter'
+import '@fontsource-variable/fraunces/opsz.css'
+import '@fontsource-variable/fraunces/opsz-italic.css'
+import '@fontsource-variable/caveat'
+import '@fontsource-variable/jetbrains-mono'
 import { enhance } from './enhance.js'
 
 // Production ships no React: the markup is prerendered at build time and this
