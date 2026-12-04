@@ -69,6 +69,13 @@ const paths = {
     </>
   ),
   arrow: <path d="M7 17L17 7M9 7h8v8" />,
+  pen: (
+    <>
+      <path d="M12 3l7 7-4 9H9L5 10z" />
+      <circle cx="12" cy="11" r="1.6" />
+      <path d="M12 3v6.4M9 19h6" />
+    </>
+  ),
 }
 
 export default function Icon({ name, size = 20, className }) {

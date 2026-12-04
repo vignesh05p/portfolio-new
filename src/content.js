@@ -229,34 +229,78 @@ export const beyond = [
   },
 ]
 
-// --- Hero desk ------------------------------------------------------------
-// Everything on the hero cards comes from facts elsewhere on this page.
+// --- Hero studio -------------------------------------------------------------
+// The headline is the menu: each line switches the studio window to one
+// craft. Everything said here comes from facts elsewhere on this page.
 
-// Hovering (or tapping) a role lights up the matching card on the desk.
-export const roles = [
-  { id: 'engineer', label: 'AI/ML engineer', target: 'terminal' },
-  { id: 'trader', label: 'Algo trader', target: 'ticker' },
-  { id: 'builder', label: 'Builder', target: 'proof' },
-  { id: 'roots', label: 'From Udupi', target: 'place' },
+export const modes = [
+  {
+    id: 'ai',
+    line: 'I build AI.',
+    icon: 'spark',
+    window: 'vision.py, live inference',
+    hint: 'Move over the photo. The attention box follows you.',
+    touchHint: 'Drag across the photo. The attention box follows you.',
+    title: 'AI/ML engineering',
+    text: 'LLMs, agentic workflows, RAG and self-hosted GPU inference, shipped to production at Manipal Dot Net. Moving off per-token APIs cut comparable inference cost by about 90%.',
+    facts: ['CURE-MED-14B on an NVIDIA L4', 'LangGraph agents', 'vLLM & llama.cpp'],
+    href: '#work',
+    cta: 'See my experience',
+  },
+  {
+    id: 'trading',
+    line: 'I trade with algorithms.',
+    icon: 'candles',
+    window: 'AstraTrade AI, demo feed',
+    hint: 'Hover the chart to read each candle.',
+    touchHint: 'Drag across the chart to read each candle.',
+    title: 'Algo trading',
+    text: 'AstraTrade AI records NSE/BSE Level-2 market depth at about 37,000 snapshots a second, builds point-in-time features and only acts when expected value beats costs and slippage.',
+    facts: ['NSE/BSE', 'Crash-safe Parquet', 'Purged cross-validation'],
+    href: '#astratrade-ai',
+    cta: 'See AstraTrade AI',
+  },
+  {
+    id: 'video',
+    line: 'I edit video.',
+    icon: 'film',
+    window: 'Timeline, nine_moods.mp4',
+    hint: 'Move across the photo to scrub through my nine moods.',
+    touchHint: 'Drag across the photo to scrub through my nine moods.',
+    title: 'Video editing',
+    text: 'A creative outlet that also pays. I edit for my YouTube channel, including the one-minute intro further down this page.',
+    facts: ['YouTube channel', 'Intro, 1:03', 'Paid edits'],
+    href: '#about',
+    cta: 'Watch the intro',
+  },
+  {
+    id: 'design',
+    line: 'I design.',
+    icon: 'pen',
+    window: 'Portfolio.fig, Hero frame',
+    hint: 'Pick a swatch to recolour the selection.',
+    touchHint: 'Tap a swatch to recolour the selection.',
+    title: 'Design',
+    text: 'I design what I build, down to type, colour and motion. This site is the sample: a scratch pad in blue and violet, set in Fraunces and Inter.',
+    facts: ['UI/UX', 'Type & colour', 'This site'],
+    href: '#projects',
+    cta: 'See what I built',
+  },
 ]
 
-// The terminal card types these out one after another.
-export const terminal = [
+// The AI window's prompt types these questions and answers in turn.
+export const chat = [
   {
-    command: 'serve cure-med-14b --gguf --gpu L4',
-    output: 'live on llama.cpp, NVIDIA L4',
+    ask: 'what does he ship?',
+    answer: 'CURE-MED-14B, a medical LLM on llama.cpp and an NVIDIA L4.',
   },
   {
-    command: 'route --primary self-hosted --fallback bedrock',
-    output: 'comparable inference cost down ~90%',
+    ask: 'and the cost?',
+    answer: 'Self-hosted first, Bedrock as fallback: ~90% cheaper inference.',
   },
   {
-    command: 'record nse --depth L2 --instruments 33',
-    output: '~37,000 snapshots/sec, crash-safe Parquet',
-  },
-  {
-    command: 'videodown https://x.com/...',
-    output: 'MP4 ready, lookup 0.5 s (was 1.7 s)',
+    ask: 'what else?',
+    answer: 'LangGraph agents with deterministic state, and multimodal RAG.',
   },
 ]
 
@@ -264,15 +308,13 @@ export const place = {
   city: 'Udupi',
   region: 'Karnataka, India',
   coords: '13.34° N, 74.74° E',
-  note: 'coast, code & candlesticks',
 }
 
-// Proof strip under the hero: things built, with numbers from the projects.
-export const proof = [
-  { value: 90, prefix: '~', suffix: '%', label: 'cheaper LLM inference after moving off per-token APIs' },
-  { value: 37000, prefix: '~', suffix: '', label: 'market-depth snapshots a second in AstraTrade AI' },
-  { value: 1000, prefix: '', suffix: '+', label: 'sites Video Down saves from, as MP4 or MP3' },
-  { value: 2024, prefix: '', suffix: '', label: 'HackWave winner; runner-up at EG AI Hackathon', plain: true },
+export const swatches = [
+  { name: 'Blue', hex: '#3366F0' },
+  { name: 'Violet', hex: '#6741D9' },
+  { name: 'Sky', hex: '#5AA9FF' },
+  { name: 'Ink', hex: '#141A33' },
 ]
 
 // --- About board -----------------------------------------------------------

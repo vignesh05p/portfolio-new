@@ -1,8 +1,10 @@
-// Demo candlesticks for the hero's trading card. Shared by the prerendered SVG
-// (TickerCard.jsx) and the live updater (enhance.js) so both draw the same
-// geometry. This is a simulated feed, not market data, and the card says so.
+// Demo candlesticks for the hero studio's trading mode. Shared by the
+// prerendered SVG (Hero.jsx) and the live updater (enhance.js) so both draw
+// the same geometry. This is a simulated feed, not market data, and the
+// studio says so.
 
-export const TICKER = { width: 240, height: 92, count: 26, padX: 4, padY: 8 }
+// Geometry of the studio chart (the hero's trading mode).
+export const TICKER = { width: 400, height: 210, count: 36, padX: 8, padY: 16 }
 
 /** Small seeded PRNG (mulberry32) so the build is deterministic. */
 export function rng(seed) {
@@ -34,8 +36,8 @@ export function seedCandles(seed = 11, count = TICKER.count) {
 }
 
 /** Pixel geometry for each candle, plus the last-price line. */
-export function layout(candles) {
-  const { width, height, padX, padY } = TICKER
+export function layout(candles, dims = TICKER) {
+  const { width, height, padX, padY } = dims
   let lo = Infinity
   let hi = -Infinity
   for (const c of candles) {
@@ -64,7 +66,7 @@ export function layout(candles) {
   })
 
   const last = candles[candles.length - 1]
-  return { bars, lastY: round(y(last.close)), step }
+  return { bars, lastY: round(y(last.close)), step, lo, hi, y }
 }
 
 export function formatPrice(v) {

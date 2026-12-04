@@ -48,6 +48,14 @@ def animated_portrait():
                    append_images=frames[1:], duration=durations, loop=0,
                    optimize=True)
     frames[0].save('public/vignesh-prabhu-still.webp', 'WEBP', quality=82, method=6)
+
+    # All nine frames side by side, for the hero's video mode where the
+    # visitor scrubs through them.
+    w, h = frames[0].size
+    strip = Image.new('RGB', (w * len(frames), h))
+    for i, frame in enumerate(frames):
+        strip.paste(frame, (i * w, 0))
+    strip.save('public/vignesh-prabhu-frames.webp', 'WEBP', quality=78, method=6)
     frames[0].save('public/vignesh-prabhu-still.jpg', 'JPEG', quality=82,
                    optimize=True, progressive=True)
 
