@@ -56,13 +56,24 @@ export default function Hero() {
           </p>
         </div>
 
+        {/* Animated portrait; visitors who prefer reduced motion get the
+            first frame as a still. */}
         <picture className="hero__portrait">
-          <source srcSet="/vignesh-prabhu.webp" type="image/webp" />
+          <source
+            media="(prefers-reduced-motion: reduce)"
+            srcSet="/vignesh-prabhu-still.webp"
+            type="image/webp"
+          />
+          <source
+            media="(prefers-reduced-motion: reduce)"
+            srcSet="/vignesh-prabhu-still.jpg"
+          />
+          <source srcSet="/vignesh-prabhu-animated.webp" type="image/webp" />
           <img
-            src="/vignesh-prabhu.jpg"
+            src="/vignesh-prabhu-animated.gif"
             alt={profile.portraitAlt}
-            width="600"
-            height="600"
+            width="388"
+            height="388"
             decoding="async"
           />
         </picture>

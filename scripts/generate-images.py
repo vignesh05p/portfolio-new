@@ -8,11 +8,16 @@ Requires Pillow. The source portrait is a full-body shot, so CROP selects the
 head-and-shoulders square that reads correctly in the hero's circular frame and
 in the Open Graph card.
 """
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageSequence
 
 PORTRAIT_SRC = 'assets-src/portrait-original.png'
 ICON_SRC = 'assets-src/icon-original.png'
 CROP = (295, 240, 295 + 580, 240 + 580)   # left, top, right, bottom
+
+# The hero shows an animated portrait (nine expressions, 439x388). This square
+# keeps the face centred in the circular frame.
+ANIMATED_SRC = 'assets-src/portrait-animated.gif'
+ANIMATED_CROP = (25, 0, 25 + 388, 388)
 
 BOLD = '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf'
 REG = '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf'
@@ -27,7 +32,29 @@ def circular(img, size):
     return img, mask.resize((size, size), Image.LANCZOS)
 
 
+def animated_portrait():
+    """Hero portrait: animated WebP (served), cropped GIF (fallback) and a
+    still of the first frame for visitors who prefer reduced motion."""
+    src = Image.open(ANIMATED_SRC)
+    frames, durations = [], []
+    for frame in ImageSequence.Iterator(src):
+        frames.append(frame.convert('RGB').crop(ANIMATED_CROP))
+        durations.append(frame.info.get('duration', 350))
+
+    frames[0].save('public/vignesh-prabhu-animated.webp', 'WEBP', save_all=True,
+                   append_images=frames[1:], duration=durations, loop=0,
+                   quality=80, method=6)
+    frames[0].save('public/vignesh-prabhu-animated.gif', 'GIF', save_all=True,
+                   append_images=frames[1:], duration=durations, loop=0,
+                   optimize=True)
+    frames[0].save('public/vignesh-prabhu-still.webp', 'WEBP', quality=82, method=6)
+    frames[0].save('public/vignesh-prabhu-still.jpg', 'JPEG', quality=82,
+                   optimize=True, progressive=True)
+
+
 def main():
+    animated_portrait()
+
     square = Image.open(PORTRAIT_SRC).convert('RGB').crop(CROP)
 
     # Portrait at 2x the 272px max display size. WebP is served; JPEG is the
