@@ -1,69 +1,31 @@
-import { chat, links, modes, place, profile, swatches } from '../content.js'
+import { chat, links, modes, place, swatches } from '../content.js'
 import { TICKER, formatPrice, layout, seedCandles } from '../ticker.js'
 import Icon from './Icon.jsx'
 
-// The home page is a small studio. The headline is the menu: four lines, one
-// per craft. Picking one turns the studio window into that craft's tool, all
-// pointed at the same animated portrait. The switch is a real radio group,
-// so it works (in CSS, through :has) before any script runs; enhance.js adds
-// keys 1–4, a slow auto-tour and the pointer-driven parts.
+// The home page is a small studio on one stage. A tab bar picks a craft; the
+// stage then shows that craft's line, notes and its own portrait, dressed in
+// that craft's tool. The tabs are a real radio group, so switching works (in
+// CSS, through :has) before any script runs; enhance.js adds keys 1–4, a slow
+// auto-tour and the pointer-driven parts.
 export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="container hero__layout">
-        <div className="hero__text">
-          <h1 className="hero__name" id="hero-title">
-            Vignesh Prabhu
-            <span className="hero__role">
-              AI/ML engineer in {place.city}, Karnataka
-            </span>
-          </h1>
-          <p className="hero__where">
-            <Icon name="pin" size={15} />
-            {place.coords}
-            <span className="hero__clock" data-ist-clock>
-              India Standard Time
-            </span>
-          </p>
-
-          <fieldset className="modes">
-            <legend className="sr-only">What I do</legend>
-            {modes.map((mode, i) => (
-              <div className="modes__item" key={mode.id}>
-                <input
-                  className="mode-input sr-only"
-                  type="radio"
-                  name="mode"
-                  id={`mode-${mode.id}`}
-                  value={mode.id}
-                  defaultChecked={i === 0}
-                />
-                <label className="mode" htmlFor={`mode-${mode.id}`}>
-                  <span className="mode__key" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span className="mode__line">{mode.line}</span>
-                  <span className="mode__timer" aria-hidden="true" />
-                </label>
-              </div>
-            ))}
-          </fieldset>
-
-          <div className="panels">
-            {modes.map((mode) => (
-              <div className="panel swap" data-mode={mode.id} key={mode.id}>
-                <p className="panel__text">{mode.text}</p>
-                <ul className="panel__facts" aria-label={`${mode.title} highlights`}>
-                  {mode.facts.map((fact) => (
-                    <li key={fact}>{fact}</li>
-                  ))}
-                </ul>
-                <a className="panel__cta" href={mode.href}>
-                  {mode.cta}
-                  <Icon name="arrow" size={15} />
-                </a>
-              </div>
-            ))}
+        <header className="hero__intro">
+          <div>
+            <h1 className="hero__name" id="hero-title">
+              Vignesh Prabhu
+              <span className="hero__role">
+                AI/ML engineer in {place.city}, Karnataka
+              </span>
+            </h1>
+            <p className="hero__where">
+              <Icon name="pin" size={15} />
+              {place.coords}
+              <span className="hero__clock" data-ist-clock>
+                India Standard Time
+              </span>
+            </p>
           </div>
 
           <ul className="hero__links" aria-label="Elsewhere">
@@ -80,9 +42,64 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-        </div>
+        </header>
 
-        <Studio />
+        <div className="stage">
+          <div className="stage__top">
+            <fieldset className="modes">
+              <legend className="sr-only">What I do</legend>
+              {modes.map((mode, i) => (
+                <div className="modes__item" key={mode.id}>
+                  <input
+                    className="mode-input sr-only"
+                    type="radio"
+                    name="mode"
+                    id={`mode-${mode.id}`}
+                    value={mode.id}
+                    defaultChecked={i === 0}
+                  />
+                  <label className="mode" htmlFor={`mode-${mode.id}`}>
+                    <span className="mode__key" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <Icon name={mode.icon} size={18} />
+                    <span className="mode__name">{mode.tab}</span>
+                    <span className="mode__timer" aria-hidden="true" />
+                  </label>
+                </div>
+              ))}
+            </fieldset>
+            <span className="stage__keys" aria-hidden="true">
+              Press <kbd>1</kbd>–<kbd>4</kbd>
+            </span>
+          </div>
+
+          <div className="stage__body">
+            <div className="panels">
+              {modes.map((mode) => (
+                <div className="panel swap" data-mode={mode.id} key={mode.id}>
+                  <p className="panel__kicker">
+                    <Icon name={mode.icon} size={15} />
+                    {mode.title}
+                  </p>
+                  <p className="panel__line">{mode.line}</p>
+                  <p className="panel__text">{mode.text}</p>
+                  <ul className="panel__facts" aria-label={`${mode.title} highlights`}>
+                    {mode.facts.map((fact) => (
+                      <li key={fact}>{fact}</li>
+                    ))}
+                  </ul>
+                  <a className="panel__cta" href={mode.href}>
+                    {mode.cta}
+                    <Icon name="arrow" size={15} />
+                  </a>
+                </div>
+              ))}
+            </div>
+
+            <Studio />
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -106,48 +123,26 @@ function Studio() {
         </p>
       </div>
 
-      <div className="studio__body">
-        <div className="tools">
-          {modes.map((mode, i) => (
-            <label
-              className="tools__item"
-              htmlFor={`mode-${mode.id}`}
-              key={mode.id}
-              title={`${mode.title} (${i + 1})`}
-            >
-              <Icon name={mode.icon} size={20} />
-              <span className="tools__name">{mode.title.split(' ')[0]}</span>
-            </label>
-          ))}
-        </div>
+      <div className="canvas" data-canvas>
+        {/* One portrait per craft; only the active one shows. */}
+        {modes.map((mode, i) => (
+          <img
+            className="canvas__photo swap"
+            data-mode={mode.id}
+            key={mode.id}
+            src={mode.image}
+            alt={mode.imageAlt}
+            width="388"
+            height="388"
+            decoding="async"
+            fetchPriority={i === 0 ? 'high' : undefined}
+          />
+        ))}
 
-        <div className="canvas" data-canvas>
-          <picture>
-            <source
-              media="(prefers-reduced-motion: reduce)"
-              srcSet="/vignesh-prabhu-still.webp"
-              type="image/webp"
-            />
-            <source
-              media="(prefers-reduced-motion: reduce)"
-              srcSet="/vignesh-prabhu-still.jpg"
-            />
-            <source srcSet="/vignesh-prabhu-animated.webp" type="image/webp" />
-            <img
-              className="canvas__photo"
-              src="/vignesh-prabhu-animated.gif"
-              alt={profile.portraitAlt}
-              width="388"
-              height="388"
-              decoding="async"
-            />
-          </picture>
-
-          <AiLayer />
-          <TradingLayer />
-          <VideoLayer />
-          <DesignLayer />
-        </div>
+        <AiLayer />
+        <TradingLayer />
+        <VideoLayer />
+        <DesignLayer />
       </div>
 
       <p className="studio__status">
@@ -158,9 +153,6 @@ function Studio() {
               <span className="hint--touch">{mode.touchHint}</span>
             </span>
           ))}
-        </span>
-        <span className="studio__keys" aria-hidden="true">
-          Keys <kbd>1</kbd>–<kbd>4</kbd>
         </span>
       </p>
     </div>

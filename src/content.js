@@ -230,12 +230,16 @@ export const beyond = [
 ]
 
 // --- Hero studio -------------------------------------------------------------
-// The headline is the menu: each line switches the studio window to one
-// craft. Everything said here comes from facts elsewhere on this page.
+// A tab bar switches the studio between crafts. Each craft has its own
+// portrait and dresses the studio window in its own tool. Everything said
+// here comes from facts elsewhere on this page.
 
 export const modes = [
   {
     id: 'ai',
+    tab: 'AI / ML',
+    image: '/hero/ai.webp',
+    imageAlt: 'Vignesh, wide-eyed, with a small friendly robot at his shoulder',
     line: 'I build AI.',
     icon: 'spark',
     window: 'vision.py, live inference',
@@ -249,6 +253,9 @@ export const modes = [
   },
   {
     id: 'trading',
+    tab: 'Trading',
+    image: '/hero/trading.webp',
+    imageAlt: 'Vignesh smiling, behind a live candlestick chart',
     line: 'I trade with algorithms.',
     icon: 'candles',
     window: 'AstraTrade AI, demo feed',
@@ -262,6 +269,9 @@ export const modes = [
   },
   {
     id: 'video',
+    tab: 'Video',
+    image: '/hero/video.webp',
+    imageAlt: 'Vignesh, amazed, with a cartoon alien and a UFO',
     line: 'I edit video.',
     icon: 'film',
     window: 'Timeline, nine_moods.mp4',
@@ -275,6 +285,9 @@ export const modes = [
   },
   {
     id: 'design',
+    tab: 'Design',
+    image: '/hero/design.webp',
+    imageAlt: 'Vignesh smiling with eyes closed, surrounded by butterflies and flowers',
     line: 'I design.',
     icon: 'pen',
     window: 'Portfolio.fig, Hero frame',

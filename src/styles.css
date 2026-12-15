@@ -435,30 +435,33 @@ main:focus {
 
 /* --- Hero: the studio ------------------------------------------ */
 
-/* Left: name, then the four-line headline that is also the menu, then the
-   active craft's note. Right: the studio window, a tool rail and a square
-   canvas holding the portrait, which each craft re-dresses in its own tool. */
+/* Top: name, place and links in one row. Below: the stage, one card that
+   holds everything interactive. A tab bar picks a craft; the stage shows
+   that craft's line and notes on the left and its own portrait, dressed in
+   the craft's tool, on the right. */
 .hero {
   scroll-margin-top: 80px;
-  padding-block: clamp(20px, 3.4vw, 48px) clamp(36px, 5vw, 64px);
+  padding-block: clamp(16px, 2.2vw, 28px) clamp(36px, 5vw, 64px);
 }
 
 .hero__layout {
-  max-width: 1240px;
+  max-width: 1280px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(32px, 4vw, 56px);
+  gap: clamp(18px, 2.4vw, 28px);
 }
 
-.hero__text {
-  min-width: 0;
+.hero__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
   animation: rise 0.9s var(--ease-out) backwards;
 }
 
 .hero__name {
   font-family: var(--display);
-  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  font-size: clamp(1.7rem, 2.6vw, 2.25rem);
   font-weight: 560;
   line-height: 1.1;
   letter-spacing: -0.015em;
@@ -496,85 +499,140 @@ main:focus {
   font-weight: 500;
 }
 
-/* The headline is the menu. Inactive lines are pale; the active one is in
-   gradient ink with a thin timer under it while the auto-tour runs. */
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The stage. Its glow takes the active craft's colour. */
+.stage {
+  --accent: #3366f0;
+  --accent-soft: rgba(51, 102, 240, 0.16);
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: 24px;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.55), var(--shadow-sheet);
+  animation: rise 1s var(--ease-out) 0.1s backwards;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(70% 90% at 88% 60%, var(--accent-soft), transparent 70%),
+    radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: auto, 22px 22px;
+  transition: background 0.6s var(--ease);
+}
+
+.hero:has(#mode-trading:checked) .stage {
+  --accent: #2f4fd0;
+  --accent-soft: rgba(47, 79, 208, 0.2);
+}
+
+.hero:has(#mode-video:checked) .stage {
+  --accent: #6741d9;
+  --accent-soft: rgba(103, 65, 217, 0.18);
+}
+
+.hero:has(#mode-design:checked) .stage {
+  --accent: #5aa9ff;
+  --accent-soft: rgba(90, 169, 255, 0.22);
+}
+
+.stage__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px clamp(12px, 2vw, 20px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(247, 248, 255, 0.85);
+}
+
+/* The tab bar: a segmented control. */
 .modes {
-  margin: clamp(26px, 4vw, 40px) 0 0;
-  padding: 0;
+  margin: 0;
+  padding: 4px;
   border: 0;
-  display: grid;
-  gap: 2px;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  background: var(--desk);
+  border-radius: 14px;
 }
 
 .mode {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 2px 0 6px;
+  gap: 8px;
+  padding: 9px 16px 9px 10px;
+  overflow: hidden;
   cursor: pointer;
-  font-family: var(--display);
-  font-size: clamp(1.9rem, 3.35vw, 3rem);
-  font-weight: 480;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--ink);
-  opacity: 0.24;
-  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease-out);
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+  border-radius: 10px;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
 }
 
 .mode:hover {
-  opacity: 0.6;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .mode__key {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  font-family: var(--sans);
-  font-size: 12px;
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0;
-  color: var(--blue);
+  color: var(--faint);
   border: 1px solid var(--line-strong);
-  border-radius: 7px;
+  border-radius: 6px;
   background: var(--paper);
+  transition: color 0.25s var(--ease), background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
 }
 
 .modes__item:has(.mode-input:checked) .mode {
-  opacity: 1;
-  transform: translateX(4px);
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(20, 30, 90, 0.08), 0 4px 12px -4px rgba(40, 50, 150, 0.25);
 }
 
-.modes__item:has(.mode-input:checked) .mode__line {
-  background: var(--gradient-ink);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.04em;
+.modes__item:has(.mode-input:checked) .mode .icon {
+  color: var(--accent);
 }
 
 .modes__item:has(.mode-input:checked) .mode__key {
   color: var(--paper);
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .modes__item:has(.mode-input:focus-visible) .mode {
   outline: 2px solid var(--blue);
-  outline-offset: 4px;
-  border-radius: 6px;
+  outline-offset: 2px;
 }
 
+/* While the auto-tour runs, a thin bar fills along the active tab. */
 .mode__timer {
   position: absolute;
-  left: 38px;
+  left: 0;
   bottom: 0;
   height: 2px;
   width: 0;
-  border-radius: 2px;
   background: var(--gradient-line);
 }
 
@@ -583,18 +641,34 @@ main:focus {
 }
 
 .hero.is-paused .mode__timer,
-.hero:has(.modes:hover) .mode__timer {
+.hero:has(.stage:hover) .mode__timer {
   animation-play-state: paused;
 }
 
 @keyframes timer {
   to {
-    width: 34%;
+    width: 100%;
   }
 }
 
+.stage__keys {
+  flex: 0 0 auto;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.stage__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, clamp(380px, 34vw, 470px));
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(18px, 2.2vw, 28px) clamp(18px, 2.2vw, 28px) clamp(18px, 2.2vw, 28px)
+    clamp(22px, 4vw, 56px);
+}
+
 /* Swapping parts: everything tagged .swap shows only for its mode. Stacks
-   (panels, titles, hints) share one grid cell so nothing jumps. */
+   (panels, titles, hints, photos) share one grid cell so nothing jumps. */
 .swap {
   opacity: 0;
   visibility: hidden;
@@ -621,13 +695,9 @@ main:focus {
   grid-area: 1 / 1;
 }
 
-.panels {
-  margin-top: clamp(18px, 2.6vw, 26px);
-  max-width: 52ch;
-}
-
 .panel {
-  transform: translateY(6px);
+  align-self: center;
+  transform: translateY(10px);
   transition: opacity 0.45s var(--ease), visibility 0.45s, transform 0.6s var(--ease-out);
 }
 
@@ -638,8 +708,37 @@ main:focus {
   transform: none;
 }
 
+.panel__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
+  padding: 4px 12px 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.panel__line {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  background: var(--gradient-ink);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.06em;
+}
+
 .panel__text {
-  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  margin-top: clamp(14px, 1.8vw, 20px);
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
   color: var(--muted);
 }
 
@@ -647,7 +746,7 @@ main:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .panel__facts li {
@@ -667,10 +766,19 @@ main:focus {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 16px;
+  margin-top: 22px;
+  padding: 10px 18px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 999px;
+  transition: background-color 0.25s var(--ease), transform 0.3s var(--ease-out);
+}
+
+.panel__cta:hover {
+  background: var(--blue);
+  transform: translateY(-1px);
 }
 
 .panel__cta .icon {
@@ -681,31 +789,22 @@ main:focus {
   transform: translate(2px, -2px);
 }
 
-.hero__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: clamp(22px, 3vw, 30px);
-}
-
 /* --- Studio window --------------------------------------------- */
 
 .studio {
-  width: clamp(380px, 36vw, 520px);
-  max-width: 100%;
+  width: 100%;
   overflow: hidden;
   background: var(--paper);
   border: 1px solid var(--paper-edge);
   border-radius: 16px;
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.5), var(--shadow-sheet);
-  animation: rise 1s var(--ease-out) 0.12s backwards;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.6), var(--shadow-lift);
 }
 
 .studio__bar {
   position: relative;
   display: flex;
   align-items: center;
-  height: 40px;
+  height: 38px;
   padding: 0 14px;
   border-bottom: 1px solid var(--line);
 }
@@ -740,51 +839,7 @@ main:focus {
   white-space: nowrap;
 }
 
-.studio__body {
-  display: grid;
-  grid-template-columns: 62px minmax(0, 1fr);
-}
-
-.tools {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px 7px;
-  background: var(--paper-2);
-  border-right: 1px solid var(--line);
-}
-
-.tools__item {
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  padding: 9px 0 7px;
-  border-radius: 11px;
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
-}
-
-.tools__item:hover {
-  color: var(--ink);
-  background: var(--note-sky);
-}
-
-.hero:has(#mode-ai:checked) .tools__item[for='mode-ai'],
-.hero:has(#mode-trading:checked) .tools__item[for='mode-trading'],
-.hero:has(#mode-video:checked) .tools__item[for='mode-video'],
-.hero:has(#mode-design:checked) .tools__item[for='mode-design'] {
-  color: var(--paper);
-  background: var(--ink);
-}
-
 .studio__status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   padding: 10px 14px;
   border-top: 1px solid var(--line);
   font-size: 12.5px;
@@ -808,14 +863,9 @@ main:focus {
     display: inline;
   }
 
-  .studio__keys {
+  .stage__keys {
     display: none;
   }
-}
-
-.studio__keys {
-  flex: 0 0 auto;
-  color: var(--faint);
 }
 
 kbd {
@@ -851,17 +901,25 @@ kbd {
   transition: background-color 0.5s var(--ease);
 }
 
-.canvas picture {
-  display: contents;
-}
-
+/* The craft's own portrait. Photos are stacked; the incoming one fades in
+   while settling from a slight zoom. */
 .canvas__photo {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: filter 0.6s var(--ease), transform 0.7s var(--ease-out),
-    box-shadow 0.7s var(--ease-out);
+  scale: 1.06;
+  transition: opacity 0.55s var(--ease), visibility 0.55s, scale 0.9s var(--ease-out),
+    filter 0.6s var(--ease), transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+}
+
+.hero:has(#mode-ai:checked) .canvas__photo[data-mode='ai'],
+.hero:has(#mode-trading:checked) .canvas__photo[data-mode='trading'],
+.hero:has(#mode-video:checked) .canvas__photo[data-mode='video'],
+.hero:has(#mode-design:checked) .canvas__photo[data-mode='design'] {
+  scale: 1;
 }
 
 .layer {
@@ -1002,16 +1060,15 @@ kbd {
 /* Trading ------------------------------------------------------- */
 
 .hero:has(#mode-trading:checked) .canvas__photo {
-  filter: brightness(0.5) saturate(0.4) blur(1px);
-  transform: scale(1.04);
+  filter: brightness(0.72) saturate(0.75);
 }
 
 .layer--trading {
   background: linear-gradient(
     to top,
-    rgba(14, 19, 40, 0.95) 0%,
-    rgba(14, 19, 40, 0.8) 55%,
-    rgba(14, 19, 40, 0.3) 100%
+    rgba(14, 19, 40, 0.94) 0%,
+    rgba(14, 19, 40, 0.72) 45%,
+    rgba(14, 19, 40, 0.12) 100%
   );
   color: var(--night-text);
   pointer-events: auto;
@@ -2769,24 +2826,44 @@ a,
 
 /* --- Responsive ------------------------------------------------ */
 
+@media (max-width: 1080px) {
+  .stage__keys {
+    display: none;
+  }
+}
+
 @media (max-width: 960px) {
-  .hero__layout {
+  /* Tablet: the studio leads, the craft's notes follow under it. */
+  .stage__body {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    justify-items: center;
+    gap: 24px;
   }
 
   .studio {
     order: -1;
-    justify-self: center;
-    width: min(100%, 580px);
+    width: min(100%, 540px);
   }
 
   .panels {
-    max-width: 60ch;
+    width: min(100%, 540px);
+  }
+
+  .panel {
+    align-self: start;
+  }
+
+  .modes {
+    flex: 1;
+  }
+
+  .modes__item {
+    flex: 1;
   }
 
   .mode {
-    font-size: clamp(1.7rem, 6vw, 3rem);
+    width: 100%;
+    justify-content: center;
   }
 
   .notecards {
@@ -2870,13 +2947,39 @@ a,
   }
 
   .hero__layout {
-    gap: 22px;
+    gap: 18px;
   }
 
-  /* Phone: the studio leads, full width; the tool rail becomes a tab bar
-     under the canvas. */
+  /* Phone: tabs stack their icon over the name so all four fit. */
+  .stage {
+    border-radius: 18px;
+  }
+
+  .stage__top {
+    padding: 8px;
+  }
+
+  .modes {
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .mode {
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 4px 7px;
+    font-size: 12px;
+  }
+
+  .mode__key {
+    display: none;
+  }
+
+  .stage__body {
+    padding: 14px 14px 22px;
+  }
+
   .studio {
-    width: 100%;
     border-radius: 14px;
   }
 
@@ -2885,35 +2988,8 @@ a,
     font-size: 11px;
   }
 
-  .studio__body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .tools {
-    order: 2;
-    flex-direction: row;
-    padding: 6px;
-    border-right: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .tools__item {
-    flex: 1;
-    padding: 7px 0 6px;
-  }
-
-  .mode {
-    font-size: clamp(1.45rem, 7.2vw, 2.1rem);
-    gap: 10px;
-  }
-
-  .mode__key {
-    width: 22px;
-    height: 22px;
-  }
-
-  .mode__timer {
-    left: 32px;
+  .panel__line {
+    font-size: clamp(1.9rem, 8.4vw, 2.4rem);
   }
 
   .sheet,

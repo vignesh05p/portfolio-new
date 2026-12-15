@@ -8,6 +8,8 @@ Requires Pillow. The source portrait is a full-body shot, so CROP selects the
 head-and-shoulders square that reads correctly in the hero's circular frame and
 in the Open Graph card.
 """
+import os
+
 from PIL import Image, ImageDraw, ImageFont, ImageSequence
 
 PORTRAIT_SRC = 'assets-src/portrait-original.png'
@@ -18,6 +20,9 @@ CROP = (295, 240, 295 + 580, 240 + 580)   # left, top, right, bottom
 # keeps the face centred in the circular frame.
 ANIMATED_SRC = 'assets-src/portrait-animated.gif'
 ANIMATED_CROP = (25, 0, 25 + 388, 388)
+
+# Which of the nine expressions each hero craft shows.
+HERO_FRAMES = {'ai': 2, 'trading': 0, 'video': 5, 'design': 8}
 
 BOLD = '/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf'
 REG = '/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf'
@@ -58,6 +63,11 @@ def animated_portrait():
     strip.save('public/vignesh-prabhu-frames.webp', 'WEBP', quality=78, method=6)
     frames[0].save('public/vignesh-prabhu-still.jpg', 'JPEG', quality=82,
                    optimize=True, progressive=True)
+
+    # One still per hero craft, so each tab has its own portrait.
+    os.makedirs('public/hero', exist_ok=True)
+    for mode, index in HERO_FRAMES.items():
+        frames[index].save(f'public/hero/{mode}.webp', 'WEBP', quality=86, method=6)
 
 
 def main():
